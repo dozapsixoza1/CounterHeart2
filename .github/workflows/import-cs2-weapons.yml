@@ -1,0 +1,63 @@
+name: Import CS2 weapon geometry (study only)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/import-cs2-weapons.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout CH2
+        uses: actions/checkout@v4
+
+      - name: Download FBX models from the user's fork
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_repo="dozapsixoza1/cs2_w_m_g"
+          target="Assets/CH2/ThirdParty/CS2_Weapon_Models_StudyOnly"
+          mkdir -p "$target"
+          curl -fsSL "https://api.github.com/repos/$source_repo/git/trees/main?recursive=1" -o /tmp/source-tree.json
+          mapfile -t files < <(jq -r '.tree[] | select(.type == "blob" and (.path | startswith("models_split/")) and (.path | endswith(".fbx"))) | .path' /tmp/source-tree.json)
+          if [ "${#files[@]}" -ne 35 ]; then
+            echo "Expected 35 FBX files, found ${#files[@]}; stopping."
+            exit 1
+          fi
+          for path in "${files[@]}"; do
+            name="${path##*/}"
+            curl -fL --retry 3 "https://raw.githubusercontent.com/$source_repo/main/$path" -o "$target/$name"
+          done
+          cat > "$target/ASSET_NOTICE.md" <<'EOF'
+          # CS2 weapon geometry — study/testing only
+
+          Imported from https://github.com/dozapsixoza1/cs2_w_m_g
+          Original source: https://github.com/skinzeras-brasil/cs2_w_m_g
+
+          The source repository describes these as CS2 weapon geometry exports in FBX format.
+          It states that the models are provided only for study and experimentation and that
+          all rights to the original models belong to Valve.
+
+          This folder contains geometry exports only. Textures, first-person arms, and weapon
+          animations are not included or confirmed. Do not redistribute or use these assets
+          in a public/commercial release unless the necessary rights are obtained.
+          EOF
+
+      - name: Commit imported FBX files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Assets/CH2/ThirdParty/CS2_Weapon_Models_StudyOnly
+          if git diff --cached --quiet; then
+            echo "No asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Import CS2 weapon FBX geometry for study"
+          git push
