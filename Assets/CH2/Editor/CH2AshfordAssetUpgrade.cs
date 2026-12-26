@@ -104,7 +104,7 @@ public static class CH2AshfordAssetUpgrade
             try { instance = PrefabUtility.InstantiatePrefab(model) as GameObject; }
             catch { instance = null; }
             if (instance == null) instance = UnityEngine.Object.Instantiate(model);
-            instance.name = "ASHFORD Imported " + model.name;
+            instance.name = "ASHFORD Imported " + placeholderHint + " - " + model.name;
             instance.transform.position = position;
             FitToSize(instance, targetSize);
             AddStaticMeshColliders(instance);
