@@ -10,10 +10,13 @@ Original mobile-first FPS prototype for Unity 2022.3.62f1.
 - Main menu, CT/T team selection, pause screen, crosshair, ammo HUD and scoreboard.
 - Greybox training arena with team spawn markers and damageable targets.
 
-## Generate the scene
-1. Open in Unity 2022.3.62f1 and wait for compilation.
-2. Select **Tools → CH2 → Create Prototype Scene**.
-3. Open `Assets/CH2/Scenes/CH2_Prototype.unity` and press Play.
+## Generate the maps
+1. Open the project in Unity 2022.3.62f1 and wait for compilation.
+2. Select **Tools → CH2 → Build ASHFORD Map** to generate the standalone Victorian-style ASHFORD street map.
+3. The generated scene is saved as `Assets/CH2/Scenes/CH2_Ashford.unity`; open it and press Play.
+4. The older greybox test arena remains available through **Tools → CH2 → Create Prototype Scene**.
+
+ASHFORD currently uses built-in Unity geometry and materials, so it does not require the separate Victorian Street asset archive. It is a first playable blockout, not a finished photorealistic map; imported detailed assets, lighting polish, and gameplay testing are still pending.
 
 Desktop: WASD, hold right mouse button and move to aim, left mouse to fire, Space to jump, R to reload, Tab for scoreboard.
 Mobile: left side to move, swipe right side to aim, FIRE / JUMP / RELOAD buttons.
