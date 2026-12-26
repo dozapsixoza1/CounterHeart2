@@ -1,22 +1,21 @@
 # Counter Heart 2 (CH2)
 
-A mobile-first, original FPS prototype built with Unity 2022.3.62f1.
+Original mobile-first FPS prototype for Unity 2022.3.62f1.
 
-## Current prototype
-- First-person movement, gravity, jumping and mouse/touch look.
-- Mobile left-side movement and right-side look controls.
-- Hitscan weapon, 30-round magazine, reserve ammo and timed reload.
-- Training targets that take damage and respawn.
-- Main menu, pause overlay, crosshair and ammo HUD.
-- Greybox training arena generated from the Unity Editor.
+## Prototype features
+- First-person movement, jump, gravity and mouse/touch look.
+- Mobile movement joystick, swipe aiming, fire, jump and reload controls.
+- First-person rifle viewmodel assembled from primitive meshes.
+- Hitscan firing, 30-round magazine, reserve ammo and reload timing.
+- Main menu, CT/T team selection, pause screen, crosshair, ammo HUD and scoreboard.
+- Greybox training arena with team spawn markers and damageable targets.
 
-## Create the prototype scene
-1. Open the project in Unity 2022.3.62f1.
-2. Wait for scripts to compile.
-3. Select **Tools → CH2 → Create Prototype Scene**.
-4. Open `Assets/CH2/Scenes/CH2_Prototype.unity` and press Play.
+## Generate the scene
+1. Open in Unity 2022.3.62f1 and wait for compilation.
+2. Select **Tools → CH2 → Create Prototype Scene**.
+3. Open `Assets/CH2/Scenes/CH2_Prototype.unity` and press Play.
 
-Desktop: WASD, mouse look (hold right mouse button), left mouse to fire, Space to jump, R to reload.
-Mobile: left side to move, swipe right side to look, FIRE / JUMP / RELOAD buttons.
+Desktop: WASD, hold right mouse button and move to aim, left mouse to fire, Space to jump, R to reload, Tab for scoreboard.
+Mobile: left side to move, swipe right side to aim, FIRE / JUMP / RELOAD buttons.
 
-This repository is a prototype source project, not a prebuilt APK. Android builds require a configured Unity Android toolchain and a valid Unity license in the build environment.
+This repository contains prototype source code, not a verified APK. Android builds require a configured Unity Android toolchain and a valid Unity license.
