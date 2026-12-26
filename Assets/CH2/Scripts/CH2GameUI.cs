@@ -41,7 +41,7 @@ public class CH2GameUI : MonoBehaviour
             {
                 GUI.Label(new Rect(x,y+112*s,w,34*s),"CHOOSE YOUR SIDE",hud);
                 if(GUI.Button(new Rect(x+35*s,y+157*s,(w-80*s)*.5f,58*s),"COUNTER-TERRORISTS",button))ChooseTeam("CT");
-                if(GUI.Button(new Rect(x+45*s+(w-80*s)*.5f,y+157*s,(w-80*s)*.5f,58*s),"TERRORISTS",button)ChooseTeam("T");
+                if(GUI.Button(new Rect(x+45*s+(w-80*s)*.5f,y+157*s,(w-80*s)*.5f,58*s),"TERRORISTS",button))ChooseTeam("T");
                 GUI.Label(new Rect(x,y+232*s,w,35*s),"CT: DEFEND  •  T: ATTACK",subtitle);
             }
             else
