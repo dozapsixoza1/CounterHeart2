@@ -117,6 +117,20 @@ public static class CH2VictorianStreetBuilder
         mobile.player = controller; mobile.weapon = weapon;
         var ui = player.AddComponent<CH2GameUI>();
         ui.player = controller; ui.weapon = weapon; ui.counterCTSpawn = ct; ui.counterTSpawn = t;
+        var radar = player.AddComponent<CH2AshfordRadar>();
+        radar.player = player.transform;
+        radar.mapCenter = Vector2.zero;
+        radar.mapSize = new Vector2(34f, 26f);
+
+        // Mark the static environment for Unity's static batching and occlusion systems.
+        foreach (var root in scene.GetRootGameObjects())
+        {
+            if (root == player || root.name.Contains("Training Target") ||
+                root.name.Contains("Spawn") || root.name.Contains("Bombsite")) continue;
+            foreach (var child in root.GetComponentsInChildren<Transform>(true))
+                GameObjectUtility.SetStaticEditorFlags(child.gameObject,
+                    StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccludeeStatic);
+        }
 
         EditorSceneManager.SaveScene(scene, ScenePath);
         AssetDatabase.SaveAssets();
