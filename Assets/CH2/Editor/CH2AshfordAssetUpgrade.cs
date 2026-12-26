@@ -85,6 +85,11 @@ public static class CH2AshfordAssetUpgrade
     static int ReplaceGroup(List<GameObject> models, string[] hints, string placeholderHint,
         Vector3[] positions, Vector3 targetSize)
     {
+        // Remove both the old blockout props and previous imported instances so the
+        // command is safe to run repeatedly without stacking duplicate models.
+        DestroySceneObjectsContaining("ASHFORD Imported " + placeholderHint);
+        DestroySceneObjectsContaining(placeholderHint);
+
         var model = ChooseModel(models, hints);
         if (model == null)
         {
@@ -92,7 +97,6 @@ public static class CH2AshfordAssetUpgrade
             return 0;
         }
 
-        DestroySceneObjectsContaining(placeholderHint);
         int count = 0;
         foreach (var position in positions)
         {
@@ -103,6 +107,7 @@ public static class CH2AshfordAssetUpgrade
             instance.name = "ASHFORD Imported " + model.name;
             instance.transform.position = position;
             FitToSize(instance, targetSize);
+            AddStaticMeshColliders(instance);
             foreach (var t in instance.GetComponentsInChildren<Transform>(true))
                 GameObjectUtility.SetStaticEditorFlags(t.gameObject,
                     StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccludeeStatic);
@@ -112,16 +117,36 @@ public static class CH2AshfordAssetUpgrade
         return count;
     }
 
+    // glTFast imports may expose original filenames with prefixes and underscores.
+    static string Normalize(string value)
+    {
+        return value.ToLowerInvariant().Replace("_", " ").Replace("-", " ")
+            .Replace(".", " ").Trim();
+    }
+
+    static void AddStaticMeshColliders(GameObject root)
+    {
+        foreach (var filter in root.GetComponentsInChildren<MeshFilter>(true))
+        {
+            if (filter.sharedMesh == null || filter.GetComponent<Collider>() != null) continue;
+            var collider = filter.gameObject.AddComponent<MeshCollider>();
+            collider.sharedMesh = filter.sharedMesh;
+        }
+    }
+
     static GameObject ChooseModel(List<GameObject> models, string[] hints)
     {
         GameObject best = null;
         int bestScore = 0;
         foreach (var candidate in models)
         {
-            string name = candidate.name.ToLowerInvariant().Replace("_", " ").Replace("-", " ");
+            string name = Normalize(candidate.name);
             int score = 0;
             foreach (var hint in hints)
-                if (name.Contains(hint)) score = Math.Max(score, hint.Length);
+            {
+                string normalizedHint = Normalize(hint);
+                if (name.Contains(normalizedHint)) score = Math.Max(score, normalizedHint.Length);
+            }
             if (score > bestScore) { best = candidate; bestScore = score; }
         }
         return best;
