@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "Assets/CH2/IMPORT_CS2_WEAPONS_TRIGGER.txt"
+      - ".github/workflows/import-cs2-weapons.yml"
 
 permissions:
   contents: write
