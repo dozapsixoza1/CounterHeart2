@@ -3,8 +3,9 @@ name: Import CS2 weapon geometry (study only)
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
-      - ".github/workflows/import-cs2-weapons.yml"
+      - "Assets/CH2/IMPORT_CS2_WEAPONS_TRIGGER.txt"
 
 permissions:
   contents: write
